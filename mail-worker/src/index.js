@@ -5,7 +5,7 @@ import verifyRecordService from './service/verify-record-service';
 import emailService from './service/email-service';
 import kvObjService from './service/kv-obj-service';
 import oauthService from "./service/oauth-service";
-import { handleImapBridge } from './email/imap-bridge';
+import { handleImapBridge } from './imap-bridge';
 export default {
 	 async fetch(req, env, ctx) {
 
