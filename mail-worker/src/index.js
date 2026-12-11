@@ -5,10 +5,15 @@ import verifyRecordService from './service/verify-record-service';
 import emailService from './service/email-service';
 import kvObjService from './service/kv-obj-service';
 import oauthService from "./service/oauth-service";
+import { handleImapBridge } from './email/imap-bridge';
 export default {
 	 async fetch(req, env, ctx) {
 
 		const url = new URL(req.url)
+
+		if (url.pathname === '/internal/imap-bridge' || url.pathname.startsWith('/internal/imap-bridge/')) {
+			return handleImapBridge(req, env, url);
+		}
 
 		if (url.pathname.startsWith('/api/')) {
 			url.pathname = url.pathname.replace('/api', '')
